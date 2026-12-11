@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>İdarəetmə Paneli — BİZİM MƏKAN LOUNGE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="admin-wrap">
+    <div class="admin-topbar">
+      <div>
+        <div style="font-size:12px;color:#ef4444;font-weight:700;letter-spacing:1.5px;">BİZİM MƏKAN LOUNGE</div>
+        <h1 style="margin:2px 0 0;font-size:22px;">İdarəetmə Paneli</h1>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="index.html" target="_blank" class="btn btn-sm">Menyuya Bax ↗</a>
+        <button id="logoutBtn" class="btn btn-sm btn-danger" style="display:none;" type="button">Çıxış</button>
+      </div>
+    </div>
+
+    <div id="configWarning" class="alert" style="display:none;">
+      <strong>Diqqət:</strong> <code>config.js</code> faylında Supabase URL və Anon açarı hələ yazılmayıb.
+    </div>
+
+    <section id="loginView" class="panel-card" style="max-width:420px;margin:30px auto;">
+      <h2 style="margin-top:0;font-size:19px;">Admin Girişi</h2>
+      <p style="font-size:14px;color:#a1a1aa;margin-top:0;">Menyunu redaktə etmək üçün e-poçt və şifrənizi daxil edin.</p>
+      <div id="loginError" class="alert" style="display:none;"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">E-poçt</label>
+          <input id="loginEmail" type="email" class="input" required autocomplete="email" placeholder="admin@bizimmekan.az" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Şifrə</label>
+          <input id="loginPassword" type="password" class="input" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Daxil ol</button>
+      </form>
+    </section>
+
+    <section id="dashboardView" style="display:none;">
+      <div id="seedBox" class="panel-card" style="display:none;border-color:rgba(239,68,68,0.5);">
+        <h3 style="margin:0 0 8px;">Baza hazırda boşdur</h3>
+        <p style="margin:0 0 12px;color:#d4d4d8;font-size:14px;">
+          Hazır <strong>BİZİM MƏKAN LOUNGE</strong> menyusunu (6 kateqoriya, 8 set və bütün məhsulları) 1 kliklə bazaya yükləyə bilərsiniz:
+        </p>
+        <button id="seedBtn" class="btn btn-primary" type="button">Standart Menyunu Bazaya Yüklə</button>
+      </div>
+
+      <div id="statusToast" class="alert alert-ok" style="display:none;"></div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tabProducts" type="button">Məhsullar və Setlər</button>
+        <button class="tab-btn" data-tab="tabCategories" type="button">Kateqoriyalar</button>
+        <button class="tab-btn" data-tab="tabQr" type="button">QR Kod</button>
+        <button class="tab-btn" data-tab="tabSecurity" type="button">Şifrə və Giriş</button>
+      </div>
+
+      <div id="tabProducts" class="tab-panel">
+        <div class="panel-card">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <select id="filterCategory" class="select" style="max-width:260px;"></select>
+            <button id="addProductBtn" class="btn btn-primary" type="button">+ Yeni Məhsul / Set</button>
+          </div>
+          <div id="productsList" class="admin-list"></div>
+        </div>
+      </div>
+
+      <div id="tabCategories" class="tab-panel" style="display:none;">
+        <div class="panel-card">
+          <form id="addCategoryForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+            <input id="newCategoryName" type="text" class="input" placeholder="Yeni kateqoriya adı (məs: Kokteyllər)" style="flex:1;min-width:200px;" required />
+            <button type="submit" class="btn btn-primary">+ Kateqoriya Yarat</button>
+          </form>
+          <div id="categoriesList" class="admin-list"></div>
+        </div>
+      </div>
+
+      <div id="tabQr" class="tab-panel" style="display:none;">
+        <div class="panel-card">
+          <h3 style="margin-top:0;">Müştərilər üçün QR Kod</h3>
+          <p style="font-size:14px;color:#a1a1aa;">Saytınızın daimi linkini təsdiqləyin və masaüstü üçün QR kodu yükləyin və ya çap edin.</p>
+          <div class="field">
+            <label for="qrUrlInput">Menyunun daimi internet linki</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="qrUrlInput" type="url" class="input" style="flex:1;min-width:220px;" />
+              <button id="generateQrBtn" class="btn btn-primary" type="button">QR Yarat</button>
+            </div>
+          </div>
+
+          <div class="qr-print-card">
+            <div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;letter-spacing:1px;">BİZİM MƏKAN LOUNGE</div>
+            <div style="font-size:13px;color:#52525b;margin-bottom:12px;">Zövqün məkanı</div>
+            <div id="qrCanvasWrap" class="qr-box"></div>
+            <div style="font-size:13px;font-weight:700;margin-top:10px;color:#dc2626;">MENYUNU AÇMAQ ÜÇÜN SKAN EDİN</div>
+          </div>
+
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button id="downloadQrBtn" class="btn btn-primary" type="button">QR Kodu Yüklə (PNG)</button>
+            <button id="printQrBtn" class="btn" type="button">Çap Et</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tabSecurity" class="tab-panel" style="display:none;">
+        <div class="panel-card" style="max-width:460px;">
+          <h3 style="margin-top:0;">Giriş Şifrəsini Dəyiş</h3>
+          <p style="font-size:14px;color:#a1a1aa;">İdarəetmə panelinə giriş şifrəsini istədiyiniz vaxt yeniləyə bilərsiniz.</p>
+          <form id="changePasswordForm">
+            <div class="field">
+              <label for="newPass">Yeni şifrə (ən azı 6 simvol)</label>
+              <input id="newPass" type="password" class="input" minlength="6" required />
+            </div>
+            <div class="field">
+              <label for="newPassConfirm">Yeni şifrəni təkrarlayın</label>
+              <input id="newPassConfirm" type="password" class="input" minlength="6" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Şifrəni Yenilə</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="productModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-content">
+        <h2 id="pmTitle" style="margin:0 0 14px;font-size:19px;">Məhsul əlavə et</h2>
+        <form id="productForm">
+          <input id="pmId" type="hidden" />
+          <div class="field">
+            <label for="pmCategory">Kateqoriya</label>
+            <select id="pmCategory" class="select" required></select>
+          </div>
+          <div class="field">
+            <label for="pmName">Məhsul / Set adı</label>
+            <input id="pmName" type="text" class="input" required placeholder="Məs: SET 9 və ya Qəlyan Qreypfrut" />
+          </div>
+          <div class="field">
+            <label for="pmPrice">Qiymət (AZN — məs: 12,90 və ya 5 / 10)</label>
+            <input id="pmPrice" type="text" class="input" required placeholder="12,90" />
+          </div>
+
+          <div class="field" style="display:flex;align-items:center;gap:10px;">
+            <input id="pmIsSet" type="checkbox" style="width:20px;height:20px;" />
+            <label for="pmIsSet" style="margin:0;cursor:pointer;">Bu məhsul Setdir (tərkibi və qeydi var)</label>
+          </div>
+
+          <div id="setFieldsWrap" style="display:none;background:#0b0b0f;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);margin-bottom:14px;">
+            <label style="display:block;font-size:13px;font-weight:700;margin-bottom:8px;">Setin tərkibi</label>
+            <div id="ingredientsEditor" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;"></div>
+            <button id="addIngredientBtn" type="button" class="btn btn-sm">+ Tərkib sətri əlavə et</button>
+            <div class="field" style="margin-top:12px;margin-bottom:0;">
+              <label for="pmNote">Qeyd (ixtiyari — məs: seçim şərti)</label>
+              <textarea id="pmNote" class="textarea" rows="2" placeholder="Qeyd: ..."></textarea>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Məhsul Şəkli (Telefondan yüklə)</label>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div id="pmImagePreview" style="width:96px;height:72px;border-radius:10px;overflow:hidden;background:#0d0d11;border:1px solid rgba(255,255,255,0.12);"></div>
+              <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+                <input id="pmFileInput" type="file" accept="image/*" class="input" style="padding:8px;font-size:13px;" />
+                <button id="pmRemoveImgBtn" type="button" class="btn btn-sm btn-danger" style="align-self:flex-start;">Yüklənmiş şəkli sil</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" style="display:flex;align-items:center;gap:10px;">
+            <input id="pmIsActive" type="checkbox" checked style="width:20px;height:20px;" />
+            <label for="pmIsActive" style="margin:0;cursor:pointer;">Müştərilərə göstər (Aktiv)</label>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:16px;">
+            <button type="submit" id="pmSaveBtn" class="btn btn-primary" style="flex:1;">Yadda saxla</button>
+            <button type="button" id="pmCancelBtn" class="btn" style="flex:1;">Ləğv et</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="catModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="modal-content">
+        <h3 style="margin-top:0;">Kateqoriyanın adını dəyiş</h3>
+        <form id="editCategoryForm">
+          <input id="ecId" type="hidden" />
+          <div class="field">
+            <label for="ecName">Kateqoriya adı</label>
+            <input id="ecName" type="text" class="input" required />
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button type="submit" class="btn btn-primary" style="flex:1;">Yadda saxla</button>
+            <button type="button" id="ecCancelBtn" class="btn" style="flex:1;">Ləğv et</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="config.js"></script>
+  <script src="menu-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

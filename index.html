@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070709" />
+  <title>BİZİM MƏKAN LOUNGE — Rəqəmsal Menyu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero-header">
+    <div class="brand-badge">RƏQƏMSAL QR MENYU</div>
+    <h1 class="brand-title">BİZİM MƏKAN LOUNGE</h1>
+    <p class="brand-slogan">Zövqün məkanı</p>
+  </header>
+
+  <nav class="category-nav-wrap" aria-label="Menyu kateqoriyaları">
+    <div id="categoryNav" class="category-nav"></div>
+  </nav>
+
+  <main id="menuContainer" class="menu-container">
+    <p style="text-align:center;color:#a1a1aa;padding:40px 0;">Menyu yüklənir...</p>
+  </main>
+
+  <footer class="footer">
+    <div><strong>BİZİM MƏKAN LOUNGE</strong> — Zövqün məkanı</div>
+    <div style="margin-top:6px;font-size:12px;">Bütün qiymətlər AZN (₼) ilə göstərilmişdir.</div>
+  </footer>
+
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div id="modalMedia" class="modal-media"></div>
+      <div class="modal-content">
+        <div class="modal-top">
+          <h2 id="modalTitle" style="margin:0;font-size:21px;"></h2>
+          <div id="modalPrice" class="modal-price"></div>
+        </div>
+        <ul id="modalIngredients" class="set-ingredients" style="margin-bottom:10px;"></ul>
+        <p id="modalNote" class="set-note" style="display:none;"></p>
+        <button id="modalCloseBtn" class="btn-close" type="button">Bağla</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="menu-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

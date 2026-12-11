@@ -455,7 +455,7 @@ function buildProductSvg(key, item) {
     const ings = Array.isArray(item.ingredients) ? item.ingredients : [];
     const hasHookah = ings.some((x) => x.toLowerCase().includes("qəlyan"));
     const hasTea = ings.some((x) => x.toLowerCase().includes("çay"));
-    const hasCola = ings.some((x) => x.toLowerCase().includes("kola"));
+    const hasCola = ings.some((x) => /\bkola\b/i.test(x));
     const hasSnacks = ings.some((x) => /çipsi|semiçka|suxari|çərəz/i.test(x));
     const hasSweet = ings.some((x) => /mürəbbə|şokolad|snickers/i.test(x));
     const title = esc(item.name || "SET");
